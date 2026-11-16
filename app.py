@@ -15,8 +15,8 @@ db = SQLAlchemy(app)
 class User(db.Model):
     id = db.Column(db.Integer,primary_key=True)
     username = db.Column(db.String(100), nullable=False)
-    password = db.Column(db.String(100),nullable=False, unique=True)
-    email = db.Column(db.String(100),nullable=False)
+    password = db.Column(db.String(100),nullable=False)
+    email = db.Column(db.String(100),nullable=False,unique=True)
     role = db.Column(db.String(20),nullable=False)
     contact = db.Column(db.String(20),nullable=True)
     department = db.Column(db.String(100),nullable=True)
@@ -136,7 +136,7 @@ def register():
         
         new_user = User(
             username=username,
-            password=password,
+            password=hashed_password,
             email=email,
             contact=contact,
             role=role,
@@ -650,63 +650,37 @@ def create_slot():
         examination = Examination.query.get_or_404(int(exam_id))
 
         # Convert slot date
-        slot_date = datetime.strptime(
-            date,
-            "%Y-%m-%d"
-        ).date()
+        slot_date = datetime.strptime(date,"%Y-%m-%d").date()
 
         # Check slot creation period
         if slot_date < examination.slot_creation_start_date or \
         slot_date > examination.slot_creation_end_date:
 
-            flash(
-                "Slot date must be within the slot creation period.",
-                "danger"
-            )
-
+            flash("Slot date must be within the slot creation period.","danger")
             return redirect(url_for("create_slot"))
 
         # Convert start and end time
-        start = datetime.strptime(
-            start_time,
-            "%H:%M"
-        ).time()
-
-        end = datetime.strptime(
-            end_time,
-            "%H:%M"
-        ).time()
+        start = datetime.strptime(start_time,"%H:%M").time()
+        end = datetime.strptime(end_time,"%H:%M").time()
 
         # Check time order
         if end <= start:
 
-            flash(
-                "End time must be later than start time.",
-                "danger"
-            )
-
+            flash("End time must be later than start time.","danger")
             return redirect(url_for("create_slot"))
 
         # Find existing slots of this examiner on the same date
-        existing_slots = ExamSlot.query.filter_by(
-            examiner_id=examiner_id,
-            date=slot_date
-        ).all()
+        existing_slots = ExamSlot.query.filter_by(examiner_id=examiner_id,date=slot_date).all()
 
         # Check overlapping slots
         for slot in existing_slots:
 
             existing_start = datetime.strptime(slot.start_time,"%H:%M").time()
-
             existing_end = datetime.strptime(slot.end_time,"%H:%M").time()
 
             if start < existing_end and end > existing_start:
 
-                flash(
-                    "This slot overlaps with an existing slot.",
-                    "danger"
-                )
-
+                flash("This slot overlaps with an existing slot.","danger")
                 return redirect(url_for("create_slot"))
 
         # Create new slot
@@ -724,22 +698,13 @@ def create_slot():
         db.session.add(new_slot)
         db.session.commit()
 
-        flash(
-            "Exam slot created successfully.",
-            "success"
-        )
-
+        flash("Exam slot created successfully.","success")
         return redirect(url_for("examiner_slots"))
 
     # Get active examinations for dropdown
-    examinations = Examination.query.filter_by(
-        status="Active"
-    ).all()
+    examinations = Examination.query.filter_by(status="Active").all()
 
-    return render_template(
-        "examiner/create_slot.html",
-        examinations=examinations
-    )
+    return render_template("examiner/create_slot.html",examinations=examinations)
 
 @app.route("/examiner/edit_slot/<int:slot_id>",methods=["GET", "POST"])
 @login_required

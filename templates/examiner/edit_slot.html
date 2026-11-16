@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Exam Slot{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Edit Exam Slot</h2>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h5>
+                {{ slot.exam.exam_name }}
+            </h5>
+
+            <p class="text-muted mb-0">
+                {{ slot.exam.course.course_name }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Date
+            </label>
+
+            <input type="date"
+                name="date"
+                class="form-control"
+                value="{{ slot.date }}"
+                required>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Start Time
+            </label>
+
+            <input type="time"
+                name="start_time"
+                class="form-control"
+                value="{{ slot.start_time }}"
+                required>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                End Time
+            </label>
+
+            <input type="time"
+                name="end_time"
+                class="form-control"
+                value="{{ slot.end_time }}"
+                required>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Maximum Student Capacity
+            </label>
+
+            <input type="number"
+                name="max_student_capacity"
+                class="form-control"
+                min="1"
+                value="{{ slot.max_student_capacity }}"
+                required>
+
+        </div>
+
+
+        <button type="submit"
+                class="btn btn-success">
+            Update Slot
+        </button>
+
+        <a href="{{ url_for('examiner_slots') }}"
+        class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

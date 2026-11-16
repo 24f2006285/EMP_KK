@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Create Exam Slot{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Create Exam Slot</h2>
+
+    <form method="POST">
+
+        <!-- Examination -->
+        <div class="mb-3">
+            <label class="form-label">Examination</label>
+
+            <select name="exam_id"
+                    class="form-select"
+                    required>
+
+                <option value="">
+                    Select Examination
+                </option>
+
+                {% for examination in examinations %}
+
+                    <option value="{{ examination.exam_id }}">
+                        {{ examination.exam_name }}
+                        — Slot Creation:
+                        {{ examination.slot_creation_start_date }}
+                        to
+                        {{ examination.slot_creation_end_date }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <!-- Date -->
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+
+            <input type="date"
+                name="date"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- Start Time -->
+        <div class="mb-3">
+            <label class="form-label">Start Time</label>
+
+            <input type="time"
+                name="start_time"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- End Time -->
+        <div class="mb-3">
+            <label class="form-label">End Time</label>
+
+            <input type="time"
+                name="end_time"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- Capacity -->
+        <div class="mb-3">
+            <label class="form-label">
+                Maximum Student Capacity
+            </label>
+
+            <input type="number"
+                name="max_student_capacity"
+                class="form-control"
+                min="1"
+                placeholder="e.g. 5"
+                required>
+        </div>
+
+
+        <button type="submit"
+                class="btn btn-primary">
+            Create Slot
+        </button>
+
+        <a href="{{ url_for('examiner_slots') }}"
+        class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

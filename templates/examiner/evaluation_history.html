@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation History{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Evaluation History</h2>
+
+        <p class="text-muted">
+            View your previous student evaluations.
+        </p>
+    </div>
+
+
+    {% if evaluations %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Student</th>
+                    <th>Examination</th>
+                    <th>Course</th>
+                    <th>Marks</th>
+                    <th>Evaluation Date</th>
+                    <th>Remarks</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for evaluation in evaluations %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+                        {{ evaluation.booking.student.username }}
+                    </td>
+
+
+                    <td>
+                        {{ evaluation.booking.slot.exam.exam_name }}
+                    </td>
+
+
+                    <td>
+                        {{ evaluation.booking.slot.exam.course.course_name }}
+                    </td>
+
+
+                    <td>
+                        <strong>
+                            {{ evaluation.marks_obtained }}
+                            /
+                            {{ evaluation.booking.slot.exam.max_marks }}
+                        </strong>
+                    </td>
+
+
+                    <td>
+                        {{ evaluation.evaluation_date.strftime("%d-%m-%Y %H:%M") }}
+                    </td>
+
+
+                    <td>
+                        {{ evaluation.remarks or "-" }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No evaluations have been completed yet.
+    </div>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('examiner_dashboard') }}"
+    class="btn btn-secondary mt-3">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

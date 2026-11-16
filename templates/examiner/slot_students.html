@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Booked Students{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Booked Students</h2>
+
+    <p class="text-muted">
+        {{ slot.exam.exam_name }}
+        |
+        {{ slot.date }}
+        |
+        {{ slot.start_time }} - {{ slot.end_time }}
+    </p>
+
+    {% if bookings %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Booking Date</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>
+                        {{ booking.student.username }}
+                    </td>
+
+                    <td>
+                        {{ booking.student.email }}
+                    </td>
+
+                    <td>
+                        {{ booking.student.contact }}
+                    </td>
+
+                    <td>
+                        {{ booking.booking_date.strftime(
+                            "%d-%m-%Y %I:%M %p"
+                        ) }}
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('evaluate_student',
+                                            booking_id=booking.booking_id) }}"
+                        class="btn btn-sm btn-success">
+                            Evaluate
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No students have booked this slot yet.
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('examiner_slots') }}"
+    class="btn btn-secondary mt-3">
+        ← Back to My Slots
+    </a>
+
+</div>
+
+{% endblock %}
