@@ -120,6 +120,7 @@ def register():
         password = request.form.get("password")
         contact = request.form.get("contact")
         department = request.form.get("department")
+        role = request.form.get("role")
 
         if User.query.filter_by(username=username).first():
             flash("This User already exists.","danger")
@@ -208,7 +209,7 @@ def admin_dashboard():
     
     if search:
         students = User.query.filter(
-            user.role == "student",
+            User.role == "student",
             db.or_(User.username.ilike(f"%{search}%"),User.email.ilike(f"%{search}%"))).all()
         examiners = User.query.filter(
             User.role == "examiner",
