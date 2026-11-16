@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+    /* 
+    Student Dashboard
+      */
+
+    .student-card {
+        border: none;
+        border-radius: 12px;
+        transition: 0.2s ease;
+    }
+
+    .student-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    }
+
+
+    /* 
+    Student Card Colors
+      */
+
+    .available-card {
+        background-color: #e8f1ff;
+    }
+
+    .bookings-card {
+        background-color: #e8f7ef;
+    }
+
+    .results-card {
+        background-color: #f0eaff;
+    }
+
+    .history-card {
+        background-color: #fff7dc;
+    }
+
+
+    /* 
+    Card Text
+        */
+
+    .student-card h4 {
+        color: #212529;
+        font-weight: 600;
+    }
+
+    .student-card p {
+        color: #495057;
+    }
+
+
+    /* 
+    Dashboard Header
+        */
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+
+    /* 
+    Profile Button
+        */
+
+    .profile-btn {
+        border-radius: 8px;
+    }
+
+
+    /* 
+    Section Heading
+        */
+
+    .section-title {
+        font-weight: 600;
+        color: #343a40;
+    }
+
+</style>
+
+
+<div class="container mt-5 mb-5">
+
+
+    <!-- 
+        Dashboard Header
+        -->
+
+    <div class="dashboard-header mb-5">
+
+        <div>
+
+            <h1 class="fw-bold mb-2">
+                Student Dashboard
+            </h1>
+
+            <p class="text-muted fs-5 mb-0">
+                Welcome, {{ session["username"] }} 
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <a href="{{ url_for('student_profile') }}"
+            class="btn btn-outline-primary profile-btn">
+
+                My Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- 
+        Student Services
+        -->
+
+    <div class="mb-4">
+
+        <h4 class="section-title">
+            Student Services
+        </h4>
+
+        <p class="text-muted">
+            Manage your examinations, bookings and results.
+        </p>
+
+    </div>
+
+
+    <!-- 
+        Main Student Cards
+        -->
+
+    <div class="row g-4 mb-5">
+
+
+        <!-- Available Exams -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card student-card available-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="mb-3">
+                        Available Exams
+                    </h4>
+
+                    <p>
+                        View examinations and available slots
+                        for booking.
+                    </p>
+
+                    <a href="{{ url_for('available_slots') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        View Available Slots
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- My Bookings -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card student-card bookings-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="mb-3">
+                        My Bookings
+                    </h4>
+
+                    <p>
+                        View and manage your upcoming
+                        examination bookings.
+                    </p>
+
+                    <a href="{{ url_for('student_bookings') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        My Bookings
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- My Results -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card student-card results-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="mb-3">
+                        My Results
+                    </h4>
+
+                    <p>
+                        View your examination results
+                        and evaluation details.
+                    </p>
+
+                    <a href="{{ url_for('student_results') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        View Results
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Examination History -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card student-card history-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="mb-3">
+                        Examination History
+                    </h4>
+
+                    <p>
+                        View your previous examination
+                        bookings and status.
+                    </p>
+
+                    <a href="{{ url_for('student_examination_history') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        View History
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- 
+        Quick Access
+        -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h5 class="fw-bold mb-2">
+                        Keep Your Profile Updated
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Make sure your contact and department
+                        information is up to date.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                    <a href="{{ url_for('student_profile') }}"
+                    class="btn btn-outline-primary">
+
+                        Update Profile
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 
+        Logout
+        -->
+
+    <div class="mt-4">
+
+        <a href="{{ url_for('logout') }}"
+        class="btn btn-danger">
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

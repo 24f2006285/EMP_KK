@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Username
+                    </label>
+
+                    <input type="text"
+                        name="username"
+                        class="form-control"
+                        value="{{ student.username }}"
+                        required>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input type="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ student.email }}"
+                        required>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Contact
+                    </label>
+
+                    <input type="text"
+                        name="contact"
+                        class="form-control"
+                        value="{{ student.contact or '' }}">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Department
+                    </label>
+
+                    <input type="text"
+                        name="department"
+                        class="form-control"
+                        value="{{ student.department or '' }}">
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Update Profile
+
+                </button>
+
+
+                <a href="{{ url_for('student_dashboard') }}"
+                class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

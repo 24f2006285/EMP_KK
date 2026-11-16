@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Book Exam Slot{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Confirm Exam Slot</h2>
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h4 class="card-title">
+                {{ slot.exam.exam_name }}
+            </h4>
+
+            <hr>
+
+            <p>
+                <strong>Course:</strong>
+                {{ slot.exam.course.course_code }}
+                -
+                {{ slot.exam.course.course_name }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ slot.date }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ slot.start_time }}
+                -
+                {{ slot.end_time }}
+            </p>
+
+            <p>
+                <strong>Available Seats:</strong>
+                {{ slot.available_seats }}
+            </p>
+
+            <form method="POST">
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Confirm Booking
+                </button>
+
+                <a href="{{ url_for('available_slots') }}"
+                class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

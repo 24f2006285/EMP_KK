@@ -149,7 +149,7 @@ def register():
         if role == 'examiner':
             flash('Registration submitted! Please wait for Admin approval.','info')
         else:
-            flash('Registration successful! Please log in.','succes')
+            flash('Registration successful! Please log in.','success')
         
         return redirect(url_for('login'))
 

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Examination History{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+
+        <h2>Examination History</h2>
+
+        <p class="text-muted">
+            View your previous examination bookings and their status.
+        </p>
+
+    </div>
+
+
+    {% if history %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Examination</th>
+                    <th>Course</th>
+                    <th>Examiner</th>
+                    <th>Exam Date</th>
+                    <th>Exam Time</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for booking in history %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.exam.exam_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.exam.course.course_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.examiner.username }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.date }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.start_time }}
+                        -
+                        {{ booking.slot.end_time }}
+                    </td>
+
+                    <td>
+                        {{ booking.booking_date.strftime("%d-%m-%Y %H:%M") }}
+                    </td>
+
+                    <td>
+
+                        {% if booking.status == "Evaluated" %}
+
+                            <span class="badge bg-success">
+                                Evaluated
+                            </span>
+
+                        {% elif booking.status == "Cancelled" %}
+
+                            <span class="badge bg-danger">
+                                Cancelled
+                            </span>
+
+                        {% elif booking.status == "Booked" %}
+
+                            <span class="badge bg-primary">
+                                Booked
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ booking.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        You do not have any examination history yet.
+    </div>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('student_dashboard') }}"
+    class="btn btn-secondary mt-3">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Bookings</h2>
+
+    {% if bookings %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Exam</th>
+                    <th>Course</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>
+                        {{ booking.slot.exam.exam_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.exam.course.course_code }}
+                        -
+                        {{ booking.slot.exam.course.course_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.date }}
+                    </td>
+
+                    <td>
+                        {{ booking.slot.start_time }}
+                        -
+                        {{ booking.slot.end_time }}
+                    </td>
+
+                    <td>
+                        {{ booking.booking_date.strftime("%d-%m-%Y %I:%M %p") }}
+                    </td>
+
+                    <td>
+
+                        {% if booking.status == "Booked" %}
+
+                            <span class="badge bg-success">
+                                Booked
+                            </span>
+
+                            <a href="{{ url_for('cancel_booking',
+                                            booking_id=booking.booking_id) }}"
+                                class="btn btn-sm btn-danger ms-2">
+                                    Cancel
+                            </a>
+
+                        {% elif booking.status == "Cancelled" %}
+
+                            <span class="badge bg-secondary">
+                                Cancelled
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ booking.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        You have not booked any examination slots yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
