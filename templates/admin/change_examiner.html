@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Change Examiner{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Change Examiner</h2>
+
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h5>Current Booking</h5>
+
+            <p class="mb-1">
+                <strong>Student:</strong>
+                {{ booking.student.username }}
+            </p>
+
+            <p class="mb-1">
+                <strong>Examination:</strong>
+                {{ booking.slot.exam.exam_name }}
+            </p>
+
+            <p class="mb-1">
+                <strong>Current Examiner:</strong>
+                {{ booking.slot.examiner.username }}
+            </p>
+
+            <p class="mb-1">
+                <strong>Date:</strong>
+                {{ booking.slot.date }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Time:</strong>
+                {{ booking.slot.start_time }}
+                -
+                {{ booking.slot.end_time }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Select New Examiner / Slot
+            </label>
+
+            <select name="slot_id"
+                    class="form-select"
+                    required>
+
+                <option value="">
+                    -- Select Examiner --
+                </option>
+
+                {% for slot in available_slots %}
+
+                    {% if slot.slot_id != booking.slot_id %}
+
+                    <option value="{{ slot.slot_id }}">
+
+                        {{ slot.examiner.username }}
+                        |
+                        {{ slot.date }}
+                        |
+                        {{ slot.start_time }}
+                        -
+                        {{ slot.end_time }}
+                        |
+                        Available Seats:
+                        {{ slot.available_seats }}
+
+                    </option>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <button type="submit"
+                class="btn btn-success">
+
+            Confirm Change
+
+        </button>
+
+
+        <a href="{{ url_for('admin_bookings') }}"
+        class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

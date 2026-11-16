@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}All Bookings - Admin{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>All Examination Bookings</h2>
+
+        <p class="text-muted">
+            View all student examination bookings.
+        </p>
+    </div>
+
+
+    {% if bookings %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Student</th>
+                    <th>Examination</th>
+                    <th>Course</th>
+                    <th>Examiner</th>
+                    <th>Exam Date</th>
+                    <th>Exam Time</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ booking.student.username }}
+                        </td>
+
+                        <td>
+                            {{ booking.slot.exam.exam_name }}
+                        </td>
+
+                        <td>
+                            {{ booking.slot.exam.course.course_name }}
+                        </td>
+
+                        <td>
+                            {{ booking.slot.examiner.username }}
+                        </td>
+
+                        <td>
+                            {{ booking.slot.date }}
+                        </td>
+
+                        <td>
+                            {{ booking.slot.start_time }}
+                            -
+                            {{ booking.slot.end_time }}
+                        </td>
+
+                        <td>
+                            {{ booking.booking_date.strftime("%d-%m-%Y %H:%M") }}
+                        </td>
+
+                        <td>
+
+                        {% if booking.status == "Booked" %}
+
+                            <span class="badge bg-primary">
+                                Booked
+                            </span>
+
+                        {% elif booking.status == "Cancelled" %}
+
+                            <span class="badge bg-danger">
+                                Cancelled
+                            </span>
+
+                        {% elif booking.status == "Evaluated" %}
+
+                            <span class="badge bg-success">
+                                Evaluated
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ booking.status }}
+                            </span>
+
+                        {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION COLUMN -->
+
+                        <td>
+
+                        {% if booking.status == "Booked" %}
+
+                            <div class="d-flex gap-2">
+
+                                <a href="{{ url_for(
+                                            'reschedule_booking',
+                                            booking_id=booking.booking_id
+                                        ) }}"
+                                class="btn btn-sm btn-warning">
+
+                                Reschedule
+
+                                </a>
+
+
+                                <a href="{{ url_for(
+                                            'change_examiner',
+                                            booking_id=booking.booking_id
+                                        ) }}"
+                                class="btn btn-sm btn-info">
+
+                                    Change Examiner
+
+                                </a>
+
+                            </div>
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                -
+                            </span>
+
+                        {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No examination bookings have been made yet.
+    </div>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('admin_dashboard') }}"
+    class="btn btn-secondary mt-3">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Examiners - EMP{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Examiner Approval</h2>
+            <p class="text-muted">
+                Review pending examiner registrations.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+
+    {% if examiners %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover shadow-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for examiner in examiners %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ examiner.username }}</td>
+
+                    <td>{{ examiner.email }}</td>
+
+                    <td>{{ examiner.contact }}</td>
+
+                    <td>{{ examiner.department }}</td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            {{ examiner.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('approve_examiner', examiner_id=examiner.id) }}"
+                            class="btn btn-success btn-sm">
+                            Approve
+                        </a>
+
+                        <a href="{{ url_for('reject_examiner', examiner_id=examiner.id) }}"
+                            class="btn btn-danger btn-sm">
+                        Reject
+                        </a>
+                    
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No pending examiner registrations found.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Examination{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Edit Examination</h2>
+
+    <form method="POST">
+
+        <!-- Course -->
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+
+            <select name="course_id" class="form-select" required>
+
+                {% for course in courses %}
+                    <option value="{{ course.course_id }}"
+                        {% if course.course_id == examination.course_id %}
+                            selected
+                        {% endif %}>
+                        {{ course.course_code }} - {{ course.course_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <!-- Exam Name -->
+        <div class="mb-3">
+            <label class="form-label">Examination Name</label>
+
+            <input type="text"
+                name="exam_name"
+                class="form-control"
+                value="{{ examination.exam_name }}"
+                required>
+        </div>
+
+        <!-- Exam Type -->
+        <div class="mb-3">
+            <label class="form-label">Examination Type</label>
+
+            <select name="exam_type" class="form-select">
+
+                <option value="">Select examination type</option>
+
+                <option value="Quiz"
+                    {% if examination.exam_type == "Quiz" %}selected{% endif %}>
+                    Quiz
+                </option>
+
+                <option value="Mid Term"
+                    {% if examination.exam_type == "Mid Term" %}selected{% endif %}>
+                    Mid Term
+                </option>
+
+                <option value="End Term"
+                    {% if examination.exam_type == "End Term" %}selected{% endif %}>
+                    End Term
+                </option>
+
+                <option value="Practical"
+                    {% if examination.exam_type == "Practical" %}selected{% endif %}>
+                    Practical
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-3">
+            <label class="form-label">Duration (Minutes)</label>
+
+            <input type="number"
+                name="duration"
+                class="form-control"
+                value="{{ examination.duration }}"
+                min="1"
+                required>
+        </div>
+
+        <!-- Maximum Marks -->
+        <div class="mb-3">
+            <label class="form-label">Maximum Marks</label>
+
+            <input type="number"
+                name="max_marks"
+                class="form-control"
+                value="{{ examination.max_marks }}"
+                min="1"
+                required>
+        </div>
+
+        <hr>
+
+        <h5>Slot Creation Period</h5>
+
+        <div class="mb-3">
+            <label class="form-label">Start Date</label>
+
+            <input type="date"
+                name="slot_creation_start_date"
+                class="form-control"
+                value="{{ examination.slot_creation_start_date }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">End Date</label>
+
+            <input type="date"
+                name="slot_creation_end_date"
+                class="form-control"
+                value="{{ examination.slot_creation_end_date }}"
+                required>
+        </div>
+
+        <hr>
+
+        <h5>Slot Booking Period</h5>
+
+        <div class="mb-3">
+            <label class="form-label">Start Date</label>
+
+            <input type="date"
+                name="slot_booking_start_date"
+                class="form-control"
+                value="{{ examination.slot_booking_start_date }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">End Date</label>
+
+            <input type="date"
+                name="slot_booking_end_date"
+                class="form-control"
+                value="{{ examination.slot_booking_end_date }}"
+                required>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+
+            <select name="status" class="form-select" required>
+
+                <option value="Active"
+                    {% if examination.status == "Active" %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="Inactive"
+                    {% if examination.status == "Inactive" %}selected{% endif %}>
+                    Inactive
+                </option>
+
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Examination
+        </button>
+
+        <a href="{{ url_for('manage_examinations') }}"
+        class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

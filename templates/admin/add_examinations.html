@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Add Examination{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Add Examination</h2>
+
+    <form method="POST">
+
+        <!-- Course -->
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+
+            <select name="course_id" class="form-select" required>
+
+                <option value="">Select Course</option>
+
+                {% for course in courses %}
+                    <option value="{{ course.course_id }}">
+                        {{ course.course_code }} - {{ course.course_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <!-- Examination Name -->
+        <div class="mb-3">
+            <label class="form-label">Examination Name</label>
+
+            <input type="text"
+                name="exam_name"
+                class="form-control"
+                placeholder="Enter examination name"
+                required>
+        </div>
+
+
+        <!-- Examination Type -->
+        <div class="mb-3">
+            <label class="form-label">Examination Type</label>
+
+            <select name="exam_type" class="form-select">
+
+                <option value="">Select examination type</option>
+                <option value="Quiz">Quiz</option>
+                <option value="Mid Term">Mid Term</option>
+                <option value="End Term">End Term</option>
+                <option value="Practical">Practical</option>
+
+            </select>
+        </div>
+
+
+        <!-- Duration -->
+        <div class="mb-3">
+            <label class="form-label">Duration (Minutes)</label>
+
+            <input type="number"
+                name="duration"
+                class="form-control"
+                min="1"
+                placeholder="e.g. 120"
+                required>
+        </div>
+
+
+        <!-- Maximum Marks -->
+        <div class="mb-3">
+            <label class="form-label">Maximum Marks</label>
+
+            <input type="number"
+                name="max_marks"
+                class="form-control"
+                min="1"
+                placeholder="e.g. 100"
+                required>
+        </div>
+
+
+        <hr>
+
+        <h5 class="mb-3">Slot Creation Period</h5>
+
+
+        <!-- Slot Creation Start -->
+        <div class="mb-3">
+            <label class="form-label">
+                Slot Creation Start Date
+            </label>
+
+            <input type="date"
+                name="slot_creation_start_date"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- Slot Creation End -->
+        <div class="mb-3">
+            <label class="form-label">
+                Slot Creation End Date
+            </label>
+
+            <input type="date"
+                name="slot_creation_end_date"
+                class="form-control"
+                required>
+        </div>
+
+
+        <hr>
+
+        <h5 class="mb-3">Slot Booking Period</h5>
+
+
+        <!-- Slot Booking Start -->
+        <div class="mb-3">
+            <label class="form-label">
+                Slot Booking Start Date
+            </label>
+
+            <input type="date"
+                name="slot_booking_start_date"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- Slot Booking End -->
+        <div class="mb-3">
+            <label class="form-label">
+                Slot Booking End Date
+            </label>
+
+            <input type="date"
+                name="slot_booking_end_date"
+                class="form-control"
+                required>
+        </div>
+
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+
+            <select name="status" class="form-select" required>
+
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+
+            </select>
+        </div>
+
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-primary">
+            Save Examination
+        </button>
+
+        <a href="{{ url_for('manage_examinations') }}"
+        class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

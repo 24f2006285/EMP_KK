@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Slots - Admin{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>All Exam Slots</h2>
+
+        <p class="text-muted">
+            View all examination slots created by examiners.
+        </p>
+    </div>
+
+
+    {% if slots %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Examination</th>
+                    <th>Course</th>
+                    <th>Examiner</th>
+                    <th>Date</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Capacity</th>
+                    <th>Available</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for slot in slots %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+                    <td>
+                        {{ slot.exam.exam_name }}
+                    </td>
+
+                    <td>
+                        {{ slot.exam.course.course_name }}
+                    </td>
+
+                    <td>
+                        {{ slot.examiner.username }}
+                    </td>
+
+                    <td>
+                        {{ slot.date }}
+                    </td>
+
+                    <td>
+                        {{ slot.start_time }}
+                    </td>
+
+                    <td>
+                        {{ slot.end_time }}
+                    </td>
+
+                    <td>
+                        {{ slot.max_student_capacity }}
+                    </td>
+
+                    <td>
+                        {{ slot.available_seats }}
+                    </td>
+
+                    <td>
+
+                        {% if slot.status == "Active" %}
+
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ slot.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No examination slots have been created yet.
+    </div>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('admin_dashboard') }}"
+    class="btn btn-secondary mt-3">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Rubrics{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Manage Rubrics</h2>
+            <p class="text-muted mb-0">
+                Examination: <strong>{{ examination.exam_name }}</strong>
+            </p>
+        </div>
+
+        <a href="{{ url_for('add_rubrics', exam_id=examination.exam_id) }}"
+        class="btn btn-primary">
+            + Add Rubric
+        </a>
+    </div>
+
+
+    {% if rubrics %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Criterion</th>
+                    <th>Weightage</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for rubric in rubrics %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        <strong>
+                            {{ rubric.criterion_name }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ rubric.weightage }}%
+                    </td>
+
+                    <td>
+                        {{ rubric.description or "-" }}
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('edit_rubrics',
+                                            rubric_id=rubric.rubric_id) }}"
+                        class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between">
+
+                <strong>Total Weightage</strong>
+
+                <strong>
+                    {{ rubrics | sum(attribute='weightage') }}%
+                </strong>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No rubric criteria have been added for this examination yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

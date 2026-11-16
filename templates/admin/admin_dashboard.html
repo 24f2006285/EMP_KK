@@ -1,0 +1,724 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+
+    /* <!--Dashboard Statistics Cards--> */
+
+
+    .stat-card {
+        border: none;
+        border-radius: 12px;
+        transition: 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .courses-card {
+        background-color: #e8f1ff;
+    }
+
+    .examinations-card {
+        background-color: #f0eaff;
+    }
+
+    .examiners-card {
+        background-color: #e8f7ef;
+    }
+
+    .students-card {
+        background-color: #fff7dc;
+    }
+
+    .slots-card {
+        background-color: #fff0e3;
+    }
+
+    .bookings-card {
+        background-color: #fcecef;
+    }
+
+
+    /*
+    Statistics Text
+     */
+
+    .stat-card h5 {
+        color: #495057;
+        font-weight: 600;
+    }
+
+    .stat-card h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #212529;
+    }
+
+
+    /* 
+    Action Cards
+        */
+
+    .action-card {
+        border-radius: 12px;
+        transition: 0.2s ease;
+    }
+
+    .action-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    }
+
+</style>
+
+
+<div class="container mt-5 mb-5">
+
+    <!-- 
+        Dashboard Heading
+        -->
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Admin Dashboard
+        </h1>
+
+        <p class="text-muted fs-5">
+            Welcome, {{ session["username"] }}
+        </p>
+
+    </div>
+
+
+    <!-- 
+        Search Bar
+        -->
+
+    <form method="GET"
+        action="{{ url_for('admin_dashboard') }}"
+        class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search students, examiners, courses or examinations"
+                value="{{ search or '' }}"
+            >
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <!-- 
+        Search Results
+        -->
+
+    {% if search %}
+
+    <div class="card border-0 shadow-sm mb-5">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Search Results for "{{ search }}"
+            </h4>
+
+
+            <!-- Students -->
+
+            {% if students %}
+
+            <h5 class="fw-bold mb-3">
+                Students
+            </h5>
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+
+                            <td>
+                                {{ student.username }}
+                            </td>
+
+                            <td>
+                                {{ student.email }}
+                            </td>
+
+                            <td>
+                                {{ student.contact or "-" }}
+                            </td>
+
+                            <td>
+                                {{ student.department or "-" }}
+                            </td>
+
+                            <td>
+                                {{ student.status }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Examiners -->
+
+            {% if examiners %}
+
+            <h5 class="fw-bold mb-3">
+                Examiners
+            </h5>
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for examiner in examiners %}
+
+                        <tr>
+
+                            <td>
+                                {{ examiner.username }}
+                            </td>
+
+                            <td>
+                                {{ examiner.email }}
+                            </td>
+
+                            <td>
+                                {{ examiner.contact or "-" }}
+                            </td>
+
+                            <td>
+                                {{ examiner.department or "-" }}
+                            </td>
+
+                            <td>
+                                {{ examiner.status }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Courses -->
+
+            {% if courses %}
+
+            <h5 class="fw-bold mb-3">
+                Courses
+            </h5>
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for course in courses %}
+
+                        <tr>
+
+                            <td>
+                                {{ course.course_code }}
+                            </td>
+
+                            <td>
+                                {{ course.course_name }}
+                            </td>
+
+                            <td>
+                                {{ course.course_description or "-" }}
+                            </td>
+
+                            <td>
+                                {{ course.course_status }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Examinations -->
+
+            {% if examinations %}
+
+            <h5 class="fw-bold mb-3">
+                Examinations
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Examination</th>
+                            <th>Type</th>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Maximum Marks</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for examination in examinations %}
+
+                        <tr>
+
+                            <td>
+                                {{ examination.exam_name }}
+                            </td>
+
+                            <td>
+                                {{ examination.exam_type or "-" }}
+                            </td>
+
+                            <td>
+                                {{ examination.course.course_name }}
+                            </td>
+
+                            <td>
+                                {{ examination.duration }}
+                            </td>
+
+                            <td>
+                                {{ examination.max_marks }}
+                            </td>
+
+                            <td>
+                                {{ examination.status }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- No Results -->
+
+            {% if not students
+                and not examiners
+                and not courses
+                and not examinations %}
+
+            <div class="alert alert-light border mb-0">
+
+                No results found for
+                <strong>"{{ search }}"</strong>.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!--
+        Statistics
+        -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Total Courses -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card courses-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Courses
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_courses }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Examinations -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card examinations-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Examinations
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_examinations }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Examiners -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card examiners-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Examiners
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_examiners }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Students -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card students-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Students
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_students }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Exam Slots -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card slots-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Exam Slots
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_slots }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Bookings -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card stat-card bookings-card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>
+                        Total Bookings
+                    </h5>
+
+                    <h2 class="mt-3 mb-0">
+                        {{ total_bookings }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--
+        Management Section
+        -->
+
+    <div class="row g-4">
+
+
+        <!-- Manage Examiners -->
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card action-card shadow-sm h-100 border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Manage Examiners
+                    </h4>
+
+                    <p class="text-muted">
+                        Approve or reject examiner registrations.
+                    </p>
+
+                    <a href="{{ url_for('manage_examiners') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        Manage Examiners
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Manage Courses -->
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card action-card shadow-sm h-100 border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Manage Courses
+                    </h4>
+
+                    <p class="text-muted">
+                        Add and update examination courses.
+                    </p>
+
+                    <a href="{{ url_for('manage_courses') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        Manage Courses
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Manage Examinations -->
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card action-card shadow-sm h-100 border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Manage Examinations
+                    </h4>
+
+                    <p class="text-muted">
+                        Create and update examinations and their schedules.
+                    </p>
+
+                    <a href="{{ url_for('manage_examinations') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        Manage Examinations
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Exam Slots -->
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card action-card shadow-sm h-100 border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Exam Slots
+                    </h4>
+
+                    <p class="text-muted">
+                        View and manage examination slots.
+                    </p>
+
+                    <a href="{{ url_for('admin_slots') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        View Slots
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bookings -->
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card action-card shadow-sm h-100 border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Bookings
+                    </h4>
+
+                    <p class="text-muted">
+                        View and manage student examination bookings.
+                    </p>
+
+                    <a href="{{ url_for('admin_bookings') }}"
+                    class="btn btn-primary px-4 mt-2">
+
+                        View Bookings
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}
