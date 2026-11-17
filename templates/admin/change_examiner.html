@@ -51,59 +51,48 @@
 
         <div class="mb-3">
 
-            <label class="form-label">
-                Select New Examiner / Slot
-            </label>
+    <label class="form-label">
+        Select New Examiner / Slot
+    </label>
 
-            <select name="slot_id"
-                    class="form-select"
-                    required>
+    <select name="slot_id" class="form-select" required>
 
-                <option value="">
-                    -- Select Examiner --
-                </option>
+        <option value="">-- Select Examiner / Slot --</option>
 
-                {% for slot in available_slots %}
+        {% for slot in available_slots %}
 
-                    {% if slot.slot_id != booking.slot_id %}
+            {% if slot.slot_id != booking.slot_id %}
+            <option value="{{ slot.slot_id }}">
+                {{ slot.examiner.username }}
+                ({{ slot.examiner.department }})
+                | {{ slot.date }}
+                | {{ slot.start_time }} - {{ slot.end_time }}
+                | Seats: {{ slot.available_seats }}
+            </option>
 
-                    <option value="{{ slot.slot_id }}">
+            {% endif %}
 
-                        {{ slot.examiner.username }}
-                        |
-                        {{ slot.date }}
-                        |
-                        {{ slot.start_time }}
-                        -
-                        {{ slot.end_time }}
-                        |
-                        Available Seats:
-                        {{ slot.available_seats }}
+        {% endfor %}
 
-                    </option>
+    </select>
 
-                    {% endif %}
+    {% if not available_slots %}
+        <small class="text-danger">
+            No available examiner slots found for this examination.
+        </small>
+    {% endif %}
 
-                {% endfor %}
-
-            </select>
-
-        </div>
+</div>
 
 
-        <button type="submit"
-                class="btn btn-success">
-
+        <button type="submit" class="btn btn-success">
             Confirm Change
-
         </button>
 
 
         <a href="{{ url_for('admin_bookings') }}"
         class="btn btn-secondary">
-
             Cancel
-
         </a>
 
     </form>

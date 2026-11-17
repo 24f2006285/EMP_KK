@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | EMP{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="row align-items-center rounded-3 p-5 mb-5 text-white" style="background:#172B4D;">
+
+    <div class="col-md-7">
+        <p style="color:#A9C5E8;">EXAMINATION MANAGEMENT SYSTEM</p>
+
+        <h1 class="display-4 fw-bold">
+            Manage Examinations Smarter.
+        </h1>
+
+        <p style="color:#D5DFEB;" class="mt-3">
+            A simple platform for courses, bookings and evaluations.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="btn mt-3 me-2 text-white" style="background:#456990;">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="btn btn-outline-light mt-3">
+            Register
+        </a>
+    </div>
+
+    <div class="col-md-5 mt-4 mt-md-0">
+        <div class="rounded-3 p-4" style="background:#263D5D;">
+            <h4 class="mb-3">Our Platform</h4>
+            <p class="border-bottom border-secondary pb-2">Course Management</p>
+            <p class="border-bottom border-secondary pb-2">Examination Scheduling</p>
+            <p class="border-bottom border-secondary pb-2">Slot Booking</p>
+            <p class="mb-0">Student Evaluation</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Features -->
+<h2 class="fw-bold text-center mb-4" style="color:#172B4D;">
+    What We Offer
+</h2>
+
+<div class="row g-3 mb-5">
+
+    {% for title, desc in [
+        ('Courses', 'Manage academic courses.'),
+        ('Slot Booking', 'Schedule examination slots.'),
+        ('Evaluation', 'Assess student performance.')
+    ] %}
+
+    <div class="col-md-4">
+        <div class="p-4 rounded-3 h-100" style="background:#EAF0F6;">
+            <h5 class="fw-bold" style="color:#172B4D;">{{ title }}</h5>
+            <p class="text-muted mb-0">{{ desc }}</p>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- User Roles -->
+<div class="rounded-3 p-4 text-white text-center mb-4" style="background:#172B4D;">
+
+    <h3 class="fw-bold mb-4">One Platform. Three Roles.</h3>
+
+    <div class="row">
+        <div class="col-md-4 mb-2">Administrator</div>
+        <div class="col-md-4 mb-2">Examiner</div>
+        <div class="col-md-4 mb-2">Student</div>
+    </div>
+
+</div>
+
+{% endblock %}

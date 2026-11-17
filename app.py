@@ -21,14 +21,13 @@ class User(db.Model):
     contact = db.Column(db.String(20),nullable=True)
     department = db.Column(db.String(100),nullable=True)
     status = db.Column(db.String(20),default="Pending")
-    
+
 class Course(db.Model):
     course_id = db.Column(db.Integer, primary_key=True)
     course_code = db.Column(db.String(50), nullable=False, unique=True)
     course_name = db.Column(db.String(50), nullable=False)
     course_description = db.Column(db.Text,nullable=True)
     course_status = db.Column(db.String(20),default="Active")
-
 class Examination(db.Model):
     exam_id = db.Column(db.Integer, primary_key=True)
     course_id = db.Column(db.Integer,db.ForeignKey("course.course_id"), nullable=False)
@@ -247,12 +246,16 @@ def add_course():
         course_name = request.form.get("course_name")
         course_description = request.form.get("course_description")
 
-        # check duplicate course code
+        # Check duplicate course code
         if Course.query.filter_by(course_code=course_code).first():
             flash("This course code already exists.", "danger")
             return redirect(url_for("add_course"))
 
-        new_course = Course(course_code=course_code,course_name=course_name,course_description=course_description)
+        new_course = Course(
+            course_code=course_code,
+            course_name=course_name,
+            course_description=course_description
+        )
 
         db.session.add(new_course)
         db.session.commit()
@@ -275,13 +278,15 @@ def edit_course(course_id):
         course.course_code = request.form.get("course_code")
         course.course_name = request.form.get("course_name")
         course.course_description = request.form.get("course_description")
+        course.department = request.form.get("department")
 
         db.session.commit()
         
         flash("Course updated successfully.", "success")
         return redirect(url_for("manage_courses"))
-
-    return render_template("admin/edit_course.html",course=course)
+    departments = Department.query.order_by(Department.department_name).all()
+    
+    return render_template("admin/edit_course.html",course=course,departments=departments)
 
 @app.route("/admin/manage_examinations")
 @login_required
@@ -533,7 +538,7 @@ def reschedule_booking(booking_id):
 
     return render_template("admin/reschedule_booking.html",booking=booking,available_slots=available_slots)
 
-@app.route("/admin/change_examiner/<int:booking_id>",methods=["GET", "POST"])
+@app.route("/admin/change_examiner/<int:booking_id>", methods=["GET", "POST"])
 @login_required
 @role_required("admin")
 def change_examiner(booking_id):
@@ -955,7 +960,7 @@ def available_slots():
 
     if exam_type:
         query = query.filter(Examination.exam_type == exam_type)
-        slots = query.all()
+    slots = query.all()
     exam_types = db.session.query(Examination.exam_type).filter(Examination.exam_type.isnot(None)).distinct().all()
 
     exam_types = [
@@ -1083,7 +1088,7 @@ def student_bookings():
 
     return render_template("student/student_bookings.html",bookings=bookings)
 
-@app.route("/student/cancel_bookings/cancel/<int:booking_id>")
+@app.route("/student/cancel_bookings/<int:booking_id>")
 @login_required
 @role_required("student")
 def cancel_bookings(booking_id):
