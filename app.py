@@ -284,9 +284,8 @@ def edit_course(course_id):
         
         flash("Course updated successfully.", "success")
         return redirect(url_for("manage_courses"))
-    departments = Department.query.order_by(Department.department_name).all()
     
-    return render_template("admin/edit_course.html",course=course,departments=departments)
+    return render_template("admin/edit_course.html",course=course)
 
 @app.route("/admin/manage_examinations")
 @login_required
